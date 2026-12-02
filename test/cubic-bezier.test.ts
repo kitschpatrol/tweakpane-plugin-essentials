@@ -1,14 +1,13 @@
 import { Pane } from 'tweakpane'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { CubicBezierApi } from '../src/index'
 import {
 	cubicBezierFromString,
 	cubicBezierToString,
 } from '../src/cubic-bezier/converter/cubic-bezier'
 import { CubicBezierBladePlugin } from '../src/cubic-bezier/plugin'
 import { waitToBeAddedToDom } from '../src/cubic-bezier/view/util'
+import { CubicBezier, CubicBezierApi } from '../src/index'
 import * as plugin from '../src/index'
-import { CubicBezier } from '../src/index'
 
 const DEFAULT_COMPONENTS = [0, 0.5, 0.5, 1]
 
@@ -206,7 +205,11 @@ describe('cubic bezier blade plugin', () => {
 			value: [0.5, 0, 0.5, 1],
 			view: 'cubicbezier',
 			...params,
-		}) as CubicBezierApi
+		})
+		if (!(api instanceof CubicBezierApi)) {
+			throw new TypeError('Expected a CubicBezierApi')
+		}
+
 		const [textInput, ...componentInputs] = api.element.querySelectorAll('input')
 		const changes: Array<{ last: boolean; value: number[] }> = []
 		api.on('change', (event) => {

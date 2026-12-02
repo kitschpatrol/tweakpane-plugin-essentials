@@ -1,13 +1,10 @@
 import { cspellConfig } from '@kitschpatrol/cspell-config'
 
 export default cspellConfig({
-	// Chagent generates the changelog.
-	ignorePaths: ['**/changelog.md'],
 	words: [
 		'btngrid',
 		'btngridv',
 		'btnv',
-		'capi',
 		'cbzg',
 		'cbzgv',
 		'cbzp',
@@ -15,8 +12,6 @@ export default cspellConfig({
 		'cbzprvv',
 		'cbzpv',
 		'cbzv',
-		'chagent',
-		'Elems',
 		'fpsv',
 		'Fpswatch',
 		'pmax',

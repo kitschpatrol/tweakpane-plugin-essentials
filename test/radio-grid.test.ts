@@ -1,6 +1,6 @@
 import { Pane } from 'tweakpane'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { RadioGridApi } from '../src/index'
+import { RadioGridApi } from '../src/index'
 import * as plugin from '../src/index'
 import { RadioGridBladePlugin } from '../src/radio-grid/blade-plugin'
 import {
@@ -35,14 +35,20 @@ describe('radio grid blade plugin', () => {
 	function setup() {
 		pane = new Pane()
 		pane.registerPlugin(plugin)
-		const api = pane.addBlade({
+		const blade = pane.addBlade({
 			cells: (x: number, y: number) => ({ title: `${x},${y}`, value: x + y * 2 }),
 			groupName: 'blade-group',
 			label: 'Choice',
 			size: [2, 2],
 			value: 2,
 			view: 'radiogrid',
-		}) as RadioGridApi<number>
+		})
+		if (!(blade instanceof RadioGridApi)) {
+			throw new TypeError('Expected a RadioGridApi')
+		}
+
+		// The instanceof check narrows to RadioGridApi<any>; the cells above supply numbers.
+		const api = blade as RadioGridApi<number>
 		const inputs = [...api.element.querySelectorAll('input')]
 		const changes: Array<{ index: [number, number]; last: boolean; title: string; value: number }> =
 			[]
