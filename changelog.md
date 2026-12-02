@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.2.2-fork.3] - 2026-12-02
+
+### Documentation
+
+- Update the contributor guide to document `chagent`, link to the changelog, and remove the special mention of AI-generated pull requests.
+
+### Maintenance
+
+- Update the declared package manager to pnpm 12.25.1.
+- Update `chagent` to 0.8, adopt Stylelint 18 through `@kitschpatrol/shared-config` and `stylelint-config-standard-scss`, and refresh Sass, Vite, and Vitest ([#1](https://github.com/kitschpatrol/tweakpane-plugin-essentials/pull/1)).
+- Use shared ESLint and CSpell defaults for the generated changelog and the shared Knip default for `chagent`.
+- Update `github-action-skill-to-pr` to v1.3.1 in the dependency update workflow and add `.claude/skills` to pnpm’s skill directories.
+- Check that `addBlade()` returns the expected API class in the button-grid, cubic Bézier, FPS graph, and radio-grid tests.
+
 ## [0.2.2-fork.2] - 2026-11-11
 
 ### Added
@@ -285,3 +301,4 @@ No notable changes.
 [0.2.2-beta.3]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-beta.2...0.2.2-beta.3
 [0.2.2-fork.1]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-beta.3...0.2.2-fork.1
 [0.2.2-fork.2]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-fork.1...0.2.2-fork.2
+[0.2.2-fork.3]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-fork.2...0.2.2-fork.3
