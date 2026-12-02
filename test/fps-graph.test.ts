@@ -1,9 +1,8 @@
 import { Pane } from 'tweakpane'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { FpsGraphBladeApi } from '../src/index'
 import { FpsGraphBladePlugin } from '../src/fps-graph/plugin'
+import { FpsGraphBladeApi, Fpswatch } from '../src/index'
 import * as plugin from '../src/index'
-import { Fpswatch } from '../src/index'
 
 /**
  * Runs frames that each take 5 ms and start `period` ms apart, and returns the
@@ -69,7 +68,11 @@ describe('fps graph blade plugin', () => {
 	function setup(params: Record<string, unknown> = {}) {
 		pane = new Pane()
 		pane.registerPlugin(plugin)
-		const api = pane.addBlade({ label: 'FPS', view: 'fpsgraph', ...params }) as FpsGraphBladeApi
+		const api = pane.addBlade({ label: 'FPS', view: 'fpsgraph', ...params })
+		if (!(api instanceof FpsGraphBladeApi)) {
+			throw new TypeError('Expected a FpsGraphBladeApi')
+		}
+
 		const valueElement = api.element.querySelector('.tp-fpsv_v')
 		const ticks: number[] = []
 		api.on('tick', () => {

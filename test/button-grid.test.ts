@@ -1,7 +1,7 @@
 import { Pane } from 'tweakpane'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { ButtonGridApi } from '../src/index'
 import { ButtonGridBladePlugin } from '../src/button-grid/plugin'
+import { ButtonGridApi } from '../src/index'
 import * as plugin from '../src/index'
 
 describe('button grid blade plugin', () => {
@@ -20,7 +20,11 @@ describe('button grid blade plugin', () => {
 			label: 'Grid',
 			size: [3, 2],
 			view: 'buttongrid',
-		}) as ButtonGridApi
+		})
+		if (!(api instanceof ButtonGridApi)) {
+			throw new TypeError('Expected a ButtonGridApi')
+		}
+
 		const buttons = [...api.element.querySelectorAll('button')]
 		return { api, buttons, pane }
 	}
