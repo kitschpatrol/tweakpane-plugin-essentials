@@ -18,8 +18,6 @@ export default eslintConfig(
 			'require-unicode-regexp': ['error', { requireFlag: 'u' }],
 			// Plugin-specific: don't fight upstream
 			'ts/naming-convention': 'off',
-			// Tweakpane uses null sentinels
-			'ts/no-restricted-types': 'off',
 			// Plugin-specific: don't fight upstream
 			'ts/only-throw-error': 'off',
 			// Tweakpane binds methods in constructors
