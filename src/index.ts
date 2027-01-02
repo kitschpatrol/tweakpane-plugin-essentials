@@ -12,7 +12,9 @@ import {
 import pluginCss from './styles/plugin.scss?inline'
 
 export const id = 'essentials'
-export const css: string = pluginCss
+// Re-exporting the ?inline import with export…from makes tsdown split the CSS into a separate chunk, so the bundled builds would no longer be single files.
+// eslint-disable-next-line unicorn/prefer-export-from
+export const css = pluginCss
 export const plugins: TpPlugin[] = [
 	ButtonGridBladePlugin,
 	CubicBezierBladePlugin,
