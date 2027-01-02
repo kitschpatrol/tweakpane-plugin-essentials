@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.2.2-fork.4] - 2027-01-01
+
+### Maintenance
+
+- Update `tsdown` and `@tsdown/css` to 0.23.13, trimming 604 bytes from the minified bundled build and 117 bytes from the minified lite build ([#2](https://github.com/kitschpatrol/tweakpane-plugin-essentials/pull/2)).
+- Update `chagent` to 0.11, `@kitschpatrol/shared-config` to 8.16, and Vite to 8.4.6.
+- Update the declared package manager to pnpm 12.31.0 and migrate the ESLint 10 exception for `eslint-plugin-jsx-a11y` from `peerDependencyRules` to a `:peer` override.
+- Replace deprecated `glob` 10 with `glob` 15 through scoped overrides for `@npmcli/map-workspaces`, `@npmcli/package-json`, and `unified-engine`.
+- Remove the obsolete `ts/no-restricted-types` override and exempt the `css` export from `unicorn/prefer-export-from` to preserve single-file builds.
+- Refresh GitHub Actions pins for CI, fork maintenance, dependency updates, repository metadata, and releases.
+- Use `git merge-base --is-ancestor` to verify that the tagged commit is on the default branch before creating a GitHub release.
+- Update the copyright notice for fork modifications through 2027.
+
 ## [0.2.2-fork.3] - 2026-12-02
 
 ### Documentation
@@ -302,3 +315,4 @@ No notable changes.
 [0.2.2-fork.1]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-beta.3...0.2.2-fork.1
 [0.2.2-fork.2]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-fork.1...0.2.2-fork.2
 [0.2.2-fork.3]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-fork.2...0.2.2-fork.3
+[0.2.2-fork.4]: https://github.com/kitschpatrol/tweakpane-plugin-essentials/compare/0.2.2-fork.3...0.2.2-fork.4
